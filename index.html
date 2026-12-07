@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="description" content="AlexT — портфолио AI-разработок, ботов, компьютерного зрения и бизнес-автоматизации." />
+<title>AlexT — AI Development Portfolio</title>
+<meta name="theme-color" content="#07111f" />
+<meta property="og:title" content="AlexT — AI Development Portfolio" />
+<meta property="og:description" content="AI-разработки AlexT: AI-агенты, компьютерное зрение, multi-agent системы и автоматизация бизнес-процессов." />
+<meta property="og:type" content="website" />
+<style>
+  :root{
+    --bg:#07111f;--bg2:#0b1628;--panel:rgba(14,28,49,.76);--panel2:#0f2038;
+    --text:#f5f8ff;--muted:#9eb0c8;--line:rgba(255,255,255,.10);
+    --accent:#4fd1c5;--accent2:#74a7ff;--accent3:#b98cff;
+    --ok:#59d98e;--warn:#ffc857;--dev:#60a5fa;--idea:#a78bfa;
+    --shadow:0 18px 70px rgba(0,0,0,.32);--radius:22px;
+  }
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:
+    radial-gradient(900px 500px at 15% -10%,rgba(79,209,197,.16),transparent 55%),
+    radial-gradient(1000px 600px at 95% 0%,rgba(116,167,255,.14),transparent 52%),
+    var(--bg);color:var(--text);line-height:1.55}
+  a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+  .nav{position:sticky;top:0;z-index:30;background:rgba(7,17,31,.72);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .navin{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}.mark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06101d;font-weight:900}
+  .links{display:flex;gap:22px;color:var(--muted);font-size:14px}.links a:hover{color:var(--text)}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:12px;color:#cfe1f8}
+  .hero{padding:92px 0 52px}.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:800}
+  h1{font-size:clamp(46px,7vw,88px);line-height:.98;margin:18px 0 20px;letter-spacing:-.045em;max-width:930px}.grad{background:linear-gradient(90deg,#fff,var(--accent),var(--accent2));-webkit-background-clip:text;color:transparent}
+  .lead{font-size:clamp(18px,2.4vw,25px);color:#bed0e7;max-width:800px;margin:0 0 28px}
+  .heroactions{display:flex;flex-wrap:wrap;gap:12px}.btn{padding:13px 18px;border-radius:14px;font-weight:750;border:1px solid var(--line);display:inline-flex;gap:9px;align-items:center}.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06101d;border:none}.btn.secondary{background:rgba(255,255,255,.04)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:46px 0 0}.stat{padding:20px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.035)}.stat b{display:block;font-size:31px;line-height:1.1}.stat span{font-size:13px;color:var(--muted)}
+  section{padding:58px 0}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}.sectionhead h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;margin:0}.sectionhead p{margin:7px 0 0;color:var(--muted);max-width:640px}.tiny{font-size:12px;color:var(--muted)}
+  .highlight{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.feature{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:linear-gradient(160deg,rgba(79,209,197,.10),rgba(116,167,255,.08) 50%,rgba(255,255,255,.03));box-shadow:var(--shadow)}
+  .feature:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;right:-180px;top:-170px;background:radial-gradient(circle,rgba(79,209,197,.16),transparent 65%)}
+  .feature h3{font-size:31px;margin:12px 0 12px;letter-spacing:-.02em}.feature p{color:#bfd0e5;max-width:720px}.miniGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.mini{padding:15px;border-radius:15px;background:rgba(0,0,0,.18);border:1px solid var(--line)}.mini b{display:block;font-size:14px}.mini span{font-size:12px;color:var(--muted)}
+  .sidecard{display:flex;flex-direction:column;gap:14px}.callout{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:22px}.callout h4{margin:0 0 9px;font-size:18px}.callout p{margin:0;color:var(--muted);font-size:14px}
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 22px}.search{flex:1;min-width:260px;position:relative}.search input{width:100%;padding:13px 15px 13px 41px;border-radius:14px;border:1px solid var(--line);background:#0a192b;color:var(--text);outline:none}.search span{position:absolute;left:14px;top:11px;color:var(--muted)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}.filter{cursor:pointer;padding:10px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#bfd0e5;font:inherit;font-size:13px}.filter.active{color:#06101d;background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;font-weight:800}
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:20px;display:flex;flex-direction:column;min-height:330px;transition:.2s ease}.card:hover{transform:translateY(-4px);border-color:rgba(116,167,255,.45);box-shadow:0 14px 45px rgba(0,0,0,.22)}
+  .cardtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.06);border:1px solid var(--line)}.badge{font-size:11px;padding:6px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}.b-live{color:var(--ok)}.b-mvp{color:var(--warn)}.b-dev{color:var(--dev)}.b-idea{color:var(--idea)}
+  .card h3{font-size:20px;line-height:1.15;margin:15px 0 6px}.subtitle{color:var(--accent);font-size:12px;min-height:18px}.desc{color:#b8cae1;font-size:14px;margin:13px 0 15px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}.tag{font-size:11px;color:#a9bad0;padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.045)}.more{margin-top:16px;padding:0;border:0;background:none;color:#8fcfff;font-weight:700;text-align:left;cursor:pointer}
+  .techgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tech{padding:22px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.035)}.tech b{display:block;margin-bottom:8px}.tech p{margin:0;color:var(--muted);font-size:14px}
+  .road{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stage{padding:21px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.035)}.stage .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(116,167,255,.14);margin-bottom:14px}.stage h4{margin:0 0 8px}.stage p{margin:0;color:var(--muted);font-size:13px}
+  footer{padding:45px 0 65px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.67);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:22px;z-index:60}.modal.open{display:flex}.modalbox{width:min(820px,100%);max-height:88vh;overflow:auto;border:1px solid var(--line);border-radius:24px;background:#0b1728;box-shadow:var(--shadow);padding:28px}.modalhead{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.close{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:white;cursor:pointer}.modal h2{font-size:32px;margin:8px 0}.modal h4{margin:22px 0 9px}.modal p,.modal li{color:#bfd0e5}.modal ul{padding-left:20px}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.detailbox{padding:15px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line);font-size:13px}.detailbox b{display:block;color:white;margin-bottom:5px}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px;border:1px dashed var(--line);border-radius:18px}
+  @media(max-width:900px){.links{display:none}.stats{grid-template-columns:1fr 1fr}.highlight{grid-template-columns:1fr}.projects{grid-template-columns:1fr 1fr}.techgrid{grid-template-columns:1fr 1fr}.road{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.hero{padding-top:62px}.stats,.projects,.techgrid,.road,.miniGrid,.detailgrid{grid-template-columns:1fr}.wrap{width:min(100% - 24px,1180px)}.sectionhead{align-items:flex-start;flex-direction:column}.pill.hideMob{display:none}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap navin"><a class="brand" href="#top"><span class="mark">A</span><span>AlexT <span style="color:var(--muted);font-weight:600">AI Lab</span></span></a><div class="links"><a href="#projects">Проекты</a><a href="#technologies">Технологии</a><a href="#roadmap">Roadmap</a></div><span class="pill hideMob">Обновлено · 07.12.2026</span></div></nav>
+<main id="top">
+  <header class="hero"><div class="wrap">
+    <div class="eyebrow">AI Development Portfolio</div>
+    <h1>Разработки <span class="grad">AlexT</span>, которые превращают AI в рабочие инструменты.</h1>
+    <p class="lead">AI-боты, компьютерное зрение, multi-agent системы и автоматизация бизнес-процессов — от идеи и прототипа до работающего MVP и внедрения.</p>
+    <div class="heroactions"><a class="btn primary" href="#projects">Смотреть проекты →</a><a class="btn secondary" href="#roadmap">Как развивается портфолио</a></div>
+    <div class="stats"><div class="stat"><b id="sTotal">13</b><span>проектов в портфолио</span></div><div class="stat"><b id="sLive">4</b><span>работают / внедрены</span></div><div class="stat"><b id="sBuild">5</b><span>MVP / активная разработка</span></div><div class="stat"><b>AI + CV</b><span>ядро технологического подхода</span></div></div>
+  </div></header>
+
+  <section><div class="wrap">
+    <div class="sectionhead"><div><div class="eyebrow">Флагман</div><h2>Glazorix.Ai</h2><p>Интеллектуальная событийно-ориентированная система, которая превращает обычные IP-камеры в AI-агента с памятью, аналитикой и автоматическими реакциями.</p></div><span class="pill">Этап 31 / 37</span></div>
+    <div class="highlight">
+      <article class="feature"><span class="badge b-dev">Активная разработка</span><h3>Компьютерное зрение + визуальная память + автоматизация</h3><p>Локальный CV-фильтр анализирует поток, глубокий AI подключается для контекстного разбора, а события сохраняются как структурированная память. Поиск работает естественным языком, а Rule Engine запускает нужную реакцию.</p><div class="miniGrid"><div class="mini"><b>YOLO + ByteTrack</b><span>детекция, трекинг, зоны</span></div><div class="mini"><b>Semantic Search</b><span>поиск событий по смыслу</span></div><div class="mini"><b>Rule Engine</b><span>реакции на события</span></div><div class="mini"><b>Telegram UI</b><span>управление и клипы</span></div></div></article>
+      <div class="sidecard"><div class="callout"><h4>Зачем бизнесу</h4><p>Не просто архив камер, а ответы на вопросы, контроль зон, посещаемость, события и действия в реальном времени.</p></div><div class="callout"><h4>Архитектура</h4><p>Python · OpenCV · FFmpeg · YOLO · ByteTrack · Qwen-VL · aiogram · SQLite / PostgreSQL-ready.</p></div></div>
+    </div>
+  </div></section>
+
+  <section id="projects"><div class="wrap">
+    <div class="sectionhead"><div><div class="eyebrow">Каталог</div><h2>Все AI-разработки</h2><p>Фильтруйте по стадии, ищите по названию, отрасли или технологии. Нажмите «Подробнее», чтобы открыть цели, преимущества и стек.</p></div><div class="tiny">Структура рассчитана на постоянное добавление новых проектов.</div></div>
+    <div class="toolbar"><div class="search"><span>⌕</span><input id="search" placeholder="Поиск: Telegram, Vision AI, бухгалтер, завод…" /></div><div class="filters" id="filters"></div></div>
+    <div class="projects" id="projectGrid"></div>
+  </div></section>
+
+  <section id="technologies"><div class="wrap">
+    <div class="sectionhead"><div><div class="eyebrow">Technology Map</div><h2>Основные технологические направления</h2><p>Портфолио строится вокруг повторно используемых AI-компонентов, которые можно переносить между разными бизнес-задачами.</p></div></div>
+    <div class="techgrid">
+      <div class="tech"><b>🤖 Multi-Agent</b><p>Специализированные AI-агенты для стратегии, аналитики, карьеры и операционного управления.</p></div>
+      <div class="tech"><b>👁️ Vision AI / OCR</b><p>Фото и видеопоток превращаются в распознаваемые события, данные и бизнес-действия.</p></div>
+      <div class="tech"><b>📚 RAG / Knowledge Base</b><p>Ответы по корпоративным документам, налоговым нормам и накопленной базе знаний.</p></div>
+      <div class="tech"><b>🧠 Local LLM</b><p>Локальные модели через Ollama для приватности и снижения инфраструктурных расходов.</p></div>
+      <div class="tech"><b>💬 Telegram-first UI</b><p>Быстрый интерфейс внедрения: команды, уведомления, отчёты, фото и видео в привычном мессенджере.</p></div>
+      <div class="tech"><b>⚙️ Business Automation</b><p>API-синхронизация, расписания, мониторинг, документы, аналитика и автоматические правила.</p></div>
+    </div>
+  </div></section>
+
+  <section id="roadmap"><div class="wrap">
+    <div class="sectionhead"><div><div class="eyebrow">Portfolio Roadmap</div><h2>Единая логика развития</h2><p>Каждый новый проект можно провести по одной и той же прозрачной траектории и оставить историю статуса прямо на сайте.</p></div></div>
+    <div class="road"><div class="stage"><div class="num">1</div><h4>Идея / архитектура</h4><p>Проблема, целевая аудитория, сценарии, технологическая схема и критерии пользы.</p></div><div class="stage"><div class="num">2</div><h4>Прототип / MVP</h4><p>Рабочий минимальный контур, проверка UX, интеграций и качества AI.</p></div><div class="stage"><div class="num">3</div><h4>Пилот / тестирование</h4><p>Реальные пользователи, измеримые KPI, отказоустойчивость и безопасность.</p></div><div class="stage"><div class="num">4</div><h4>Внедрение / масштабирование</h4><p>Постоянная эксплуатация, новые интеграции, роли, отчётность и развитие продукта.</p></div></div>
+  </div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 AlexT AI Lab · AI / Automation / Computer Vision</span><span>Portfolio architecture: expandable by adding a project object to <b>projects[]</b></span></div></footer>
+
+<div class="modal" id="modal"><div class="modalbox"><div class="modalhead"><div><span id="mBadge"></span><h2 id="mTitle"></h2><div class="subtitle" id="mSubtitle"></div></div><button class="close" id="close">✕</button></div><p id="mDesc"></p><div class="detailgrid"><div class="detailbox"><b>Статус из реестра</b><span id="mSource"></span></div><div class="detailbox"><b>Целевая аудитория / сценарий</b><span id="mAudience"></span></div><div class="detailbox"><b>Технологии</b><span id="mTech"></span></div><div class="detailbox"><b>Ценность / модель</b><span id="mValue"></span></div></div><h4>Ключевые преимущества</h4><ul id="mBenefits"></ul><h4>Риск / следующая задача</h4><p id="mRisk"></p></div></div>
+
+<script>
+const projects = [
+{id:1,icon:'🏭',title:'AI RICO-XPS General Bot',subtitle:'Цифровой командный центр завода XPS',stage:'mvp',source:'MVP / Тестирование',desc:'AI-управляющий и аналитический хаб для завода RICO: стратегия, операционка, база знаний и трекинг задач по принципу Just-In-Time.',benefits:['Снижение риска затоваривания склада','Единый источник правды 24/7','Кросс-продажи RICO Floor System'],tech:['Python 3.12','Aiogram 3.x','Qwen','Telegram API','Яндекс.Диск'],audience:'Учредители и операторы завода',value:'Выход на проектную мощность и операционная экономия',risk:'Будущая интеграция с ERP.'},
+{id:2,icon:'👠',title:'AI-BOT — Бутик обуви',subtitle:'Vision AI стилист',stage:'dev',source:'Активная разработка',desc:'Виртуальный стилист: подбор обуви под образ по фото, помощь с размером, персональные рассылки и запись на примерку.',benefits:['Персонализация и рост LTV','Снижение возвратов','Повышение вовлечения'],tech:['Vision AI','Telegram / WhatsApp','LLM','CRM'],audience:'Покупатели бутика, женщины 25–45',value:'Рост конверсии и повторных продаж',risk:'Качество пользовательских фотографий.'},
+{id:3,icon:'🧭',title:'AI Профориентолог',subtitle:'Multi-Agent платформа',stage:'idea',source:'Архитектура / Прототип',desc:'Адаптивный диалог вместо линейного теста: 7 специализированных AI-агентов формируют объяснимые рекомендации и подробный RoadMap.',benefits:['Живой диалог вместо тестов','Объяснимый AI','Confidence Score и детектор противоречий'],tech:['Python','Aiogram','Qwen','LangGraph','LangChain','PostgreSQL','Redis','ChromaDB','Docker'],audience:'Подростки, взрослые при смене карьеры, вузы',value:'Подписка / B2B для EdTech',risk:'Высокая ответственность за рекомендации.'},
+{id:4,icon:'📦',title:'AI-анализатор маркетплейсов KZ/RU',subtitle:'Импорт и юнит-экономика',stage:'idea',source:'Идея / Архитектура',desc:'Поиск рентабельных ниш для импорта из Китая: анализ Kaspi/WB/Ozon, поиск аналогов на 1688 и расчет юнит-экономики.',benefits:['Автоматический поиск ниш','Расчет маржи со всеми затратами','Снижение риска неудачных закупок'],tech:['Python','Pandas','Selenium','API маркетплейсов','LLM','1688 / Taobao'],audience:'Селлеры, импортеры, байеры',value:'SaaS-подписка',risk:'Ограничения и блокировки парсинга.'},
+{id:5,icon:'🎾',title:'Tennis Center Almaty — AI News',subtitle:'Автоматизированный AI-канал',stage:'live',source:'Запуск / Релиз',desc:'Автоматизированный AI-канал: 15+ мировых RSS-лент, автоперевод, несколько типов контента и публикации 24/7 с модерацией.',benefits:['Автоперевод с нескольких языков','Защита от дублей','Регулярный контент 24/7'],tech:['Python','Aiogram','Qwen','SQLite','APScheduler','RSS'],audience:'Игроки и аудитория KZ/RU',value:'Реклама и партнерства',risk:'Необходимость наращивать активную аудиторию.'},
+{id:6,icon:'🔗',title:'API-синхронизация SATU',subtitle:'Alstyle & Barlau → Satu.kz',stage:'live',source:'Рабочий / Автоматизация',desc:'Автоматический мост между поставщиками и витриной Satu.kz: фильтры, защита витрины, лимиты, автообновление и устойчивость к сбоям API.',benefits:['Умная сортировка по наличию и цене','Гео-фильтр складов Алматы','Экономия ручного труда'],tech:['Python','REST API','YML / XML','Satu.kz API','Task Scheduler','Logging'],audience:'Внутренний e-commerce процесс',value:'Экономия часов ручной работы',risk:'Изменения API Satu и поставщиков.'},
+{id:7,icon:'🏆',title:'AI-экосистема Tennis Center Almaty',subtitle:'AI Operating Company',stage:'mvp',source:'MVP v0.2 — Рабочие AI-сотрудники',desc:'AI Executive Assistant + AI Land Scout Agent: ежедневные сводки, поиск и оценка участков, локальная работа через Ollama.',benefits:['Полная приватность локальной LLM','Минимальные инфраструктурные расходы','Масштабируемая AIOC-архитектура'],tech:['Python','Ollama','Qwen 2.5','Selenium','Telegram Bot','Scheduler'],audience:'Руководство Tennis Center',value:'Экономия времени руководителя',risk:'Нагрузка на локальное оборудование.'},
+{id:8,icon:'♟️',title:'AI Chess Assistant',subtitle:'Синергия ученика и тренера',stage:'mvp',source:'MVP / Доработка',desc:'Персональный AI-наставник: анализ партий, геймификация, подготовка к занятиям и поддержка тренировочного процесса без замены тренера.',benefits:['Ежедневные понятные шаги','AI-анализ партий 24/7','Геймификация и профилактика выгорания'],tech:['Stockfish','LLM','Lichess API','Telegram / Discord','PGN'],audience:'Юные шахматисты и тренеры',value:'Подписка / freemium',risk:'Конкуренция с крупными шахматными платформами.'},
+{id:9,icon:'🏢',title:'AI-BOT — Управление недвижимостью',subtitle:'УК / арендодатель',stage:'idea',source:'Идея / Прототип',desc:'Напоминания об оплате, заявки на ремонт, генерация документов и FAQ для жильцов в едином цифровом контуре.',benefits:['Снижение операционных затрат','Автодокументооборот','Прозрачность взаимодействия'],tech:['Telegram / WhatsApp','Document AI','OCR','PostgreSQL'],audience:'Арендодатели, УК, ТСЖ',value:'SaaS / процент от экономии',risk:'Юридическая значимость автоматически созданных документов.'},
+{id:10,icon:'💧',title:'AI-BOT — Арендодатель / коммуналка',subtitle:'Фото счетчиков → расчет',stage:'idea',source:'Идея / Прототип',desc:'Прием показаний воды, света и газа по фото, автоматический расчет по тарифам, квитанции и контроль задолженности.',benefits:['Vision AI для счетчиков','Снижение ручных ошибок','Контроль аномалий потребления'],tech:['Telegram / WhatsApp','Vision AI','OCR','PostgreSQL','PDF'],audience:'Арендодатели, УК, ТСЖ',value:'SaaS / плата за квартиру',risk:'Качество фотографий счетчиков.'},
+{id:11,icon:'📊',title:'AI-BOT — Главный бухгалтер',subtitle:'Налоги, первичка, календарь',stage:'mvp',source:'MVP / Тестирование',desc:'AI-ассистент бухгалтера: проверка первички, налоговый календарь, генерация проводок и ответы по нормативной базе через RAG.',benefits:['Снижение рутины','Снижение риска ошибок','RAG по нормативной базе'],tech:['LLM + RAG','OCR','Telegram / Slack','1С integration'],audience:'Главные бухгалтеры и малый бизнес',value:'B2B SaaS-подписка',risk:'Ответственность за финансовые и налоговые рекомендации.'},
+{id:12,icon:'💰',title:'AI Family CFO',subtitle:'Персональный финансовый директор семьи',stage:'live',source:'MVP — Полностью рабочий',desc:'Семейный финансовый учет в Telegram: траты естественным языком, OCR чеков, цели, подписки, кредиты и AI-анализ утечек бюджета.',benefits:['Минимум действий для учета','Семейный общий контур','Локализация под Казахстан'],tech:['Python','Aiogram','SQLAlchemy','Qwen-VL','SQLite / PostgreSQL','APScheduler'],audience:'Семьи, фрилансеры, молодые специалисты',value:'Freemium → Premium / Family',risk:'Доверие пользователей к хранению финансовых данных.'},
+{id:13,icon:'👁️',title:'Glazorix.Ai',subtitle:'Интеллектуальная видеоаналитика',stage:'dev',source:'Этап 31 из 37',desc:'Событийно-ориентированная система компьютерного зрения: анализ IP-камер, визуальная память, семантический поиск, бизнес-аналитика и автоматические реакции.',benefits:['Локальная фильтрация событий','Визуальная память и поиск по смыслу','Rule Engine и Telegram-управление'],tech:['Python','OpenCV','FFmpeg','YOLO','ByteTrack','Qwen-VL','Aiogram','SQLite'],audience:'Магазины, офисы, склады и объекты с IP-камерами',value:'CCTV превращается в бизнес-инструмент и AI-агента',risk:'Следующие фазы: Cross-Camera ReID и дополнительные advanced AI-функции.'}
+];
+const stageMeta={live:{label:'Внедрено',cls:'b-live'},mvp:{label:'MVP / Пилот',cls:'b-mvp'},dev:{label:'В разработке',cls:'b-dev'},idea:{label:'Концепт',cls:'b-idea'}};
+const filters=[['all','Все'],['live','Внедрено'],['mvp','MVP / Пилот'],['dev','В разработке'],['idea','Концепт']];
+let current='all';
+const grid=document.getElementById('projectGrid'),search=document.getElementById('search'),filterBox=document.getElementById('filters');
+filters.forEach(([k,label])=>{const b=document.createElement('button');b.className='filter'+(k==='all'?' active':'');b.textContent=label;b.dataset.k=k;b.onclick=()=>{current=k;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.k===k));render();};filterBox.appendChild(b)});
+function render(){const q=search.value.toLowerCase().trim();const data=projects.filter(p=>(current==='all'||p.stage===current)&&(!q||[p.title,p.subtitle,p.desc,p.audience,p.tech.join(' ')].join(' ').toLowerCase().includes(q)));grid.innerHTML=data.length?data.map(p=>`<article class="card"><div class="cardtop"><div class="icon">${p.icon}</div><span class="badge ${stageMeta[p.stage].cls}">${stageMeta[p.stage].label}</span></div><h3>${p.title}</h3><div class="subtitle">${p.subtitle}</div><p class="desc">${p.desc}</p><div class="tags">${p.tech.slice(0,4).map(t=>`<span class="tag">${t}</span>`).join('')}</div><button class="more" onclick="openProject(${p.id})">Подробнее →</button></article>`).join(''):'<div class="empty">Ничего не найдено. Измените фильтр или поисковый запрос.</div>'}
+search.addEventListener('input',render);render();
+const modal=document.getElementById('modal');
+function openProject(id){const p=projects.find(x=>x.id===id),m=stageMeta[p.stage];document.getElementById('mBadge').innerHTML=`<span class="badge ${m.cls}">${m.label}</span>`;document.getElementById('mTitle').textContent=p.title;document.getElementById('mSubtitle').textContent=p.subtitle;document.getElementById('mDesc').textContent=p.desc;document.getElementById('mSource').textContent=p.source;document.getElementById('mAudience').textContent=p.audience;document.getElementById('mTech').textContent=p.tech.join(' · ');document.getElementById('mValue').textContent=p.value;document.getElementById('mBenefits').innerHTML=p.benefits.map(x=>`<li>${x}</li>`).join('');document.getElementById('mRisk').textContent=p.risk;modal.classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(){modal.classList.remove('open');document.body.style.overflow=''}
+document.getElementById('close').onclick=closeModal;modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.getElementById('sTotal').textContent=projects.length;document.getElementById('sLive').textContent=projects.filter(p=>p.stage==='live').length;document.getElementById('sBuild').textContent=projects.filter(p=>['mvp','dev'].includes(p.stage)).length;
+</script>
+</body>
+</html>
